@@ -8,6 +8,13 @@ import type { OpenClawConfig } from "../config/types.openclaw.js";
 
 /** Canonical provider id for OpenAI-hosted model routes. */
 export const OPENAI_PROVIDER_ID = "openai";
+/**
+ * Alias of {@link OPENAI_PROVIDER_ID}. OpenAI Codex is folded into the single
+ * `openai` provider, but call sites that specifically mean the Codex-runtime
+ * route keep this name so the intent stays readable. Do not reintroduce a
+ * distinct `openai-codex` id: doctor migrations repair stale `openai-codex/*`
+ * config into `openai`, and runtime routes on `openai` only.
+ */
 export const OPENAI_CODEX_PROVIDER_ID = OPENAI_PROVIDER_ID;
 
 // OpenAI defaults to Codex runtime only for the official API endpoint. Custom
